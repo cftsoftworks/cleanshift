@@ -1,83 +1,138 @@
 <div align="center">
-  <img src="assets/lightlogo.png" alt="CleanShift Logo" width="260" />
+  <img src="ui/assets/logo_light.png" alt="CleanShift Logo" width="84" />
+  <h1>CleanShift</h1>
+  <p><strong>Akıllı Temizle. Hızlı Çalış.</strong> · <em>Clean Smarter. Run Faster.</em></p>
+  <p>
+    Saf <strong>Rust</strong>, <strong>Slint UI</strong> ve doğrudan <strong>Win32 sistem API'leri</strong> ile geliştirilmiş modern, hafif ve reklamsız Windows program kaldırıcı, derin artık temizleyici ve yazılım bakım aracı.
+  </p>
 
-  # CleanShift
-  **Windows için Hafif, Modern Program Kaldırıcı ve Derin Artık Temizleyici**
-
-  [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows)](https://github.com/cftsoftworks/CleanShift)
-  [![Framework](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
-  [![Language](https://img.shields.io/badge/Language-C%23-239120?style=flat-square&logo=csharp)](https://docs.microsoft.com/en-us/dotnet/csharp/)
-  [![License](https://img.shields.io/badge/License-MIT-1DA890?style=flat-square)](LICENSE)
-
-  *Kaldırılan yazılımların geride bıraktığı kayıt defteri anahtarlarını, geçici dosyaları, başlangıç kayıtlarını ve arka plan hizmetlerini güvenle temizleyin.*
-
-  [Özellikler](#-özellikler) • [Ekran Görüntüleri](#-ekran-görüntüleri) • [Kurulum ve Derleme](#-kurulum-ve-derleme) • [Dil Desteği](#-çoklu-dil-desteği) • [Katkıda Bulunma](#-katkıda-bulunma)
+  <p>
+    <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-1DA890?style=flat-square&logo=windows" />
+    <img alt="Language" src="https://img.shields.io/badge/Rust-2021-orange?style=flat-square&logo=rust" />
+    <img alt="UI" src="https://img.shields.io/badge/UI-Slint%20Native-1DA890?style=flat-square" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.9.8-10B981?style=flat-square" />
+  </p>
 </div>
 
 ---
 
-## ✨ Özellikler
+## Özellikler
 
-CleanShift, standart Windows Program Ekle/Kaldır aracının ötesine geçerek yazılımları ve kalıntılarını tek bir sade arayüzde yönetmenizi sağlar:
+### Program Kaldırma & Derin Artık Temizleme
+- **Hızlı & Paralel Tarama:** `HKLM` (64-bit & 32-bit WOW6432Node), `HKCU` ve Microsoft Store (UWP / MSIX) uygulamalarını `rayon` ile paralel tarar; yükleyici türünü (MSI, Inno Setup, NSIS, WiX Burn, InstallShield, Squirrel, MSIX) ve bozuk/hayalet kayıtları otomatik algılar.
+- **Akıllı Kaldırma Motoru:** `QuietUninstallString` ve yükleyici türüne özel sessiz parametreler kullanır; **Win32 Job Object + IOCP** ile alt süreç ağaçlarını takip ederek kaldırıcı gerçekten bitene kadar bekler.
+- **Zorla Kaldır (Force Uninstall):** Kaldırıcısı bozulmuş veya yanıt vermeyen programlarda süreçleri ve servisleri durdurur (**Restart Manager** & **Native SCM**), korunan sistem köklerini asla etkilemeden ana kurulum klasörünü, kayıt defteri girdilerini ve başlangıç kayıtlarını temizler.
+- **Derin Artık Tarayıcı:** Tüm kullanıcı profilleri (`AppData\Roaming`, `Local`, `LocalLow`, `Programs`), `ProgramData`, `Temp`, `Prefetch`, kısayollar (`.lnk`), zamanlanmış görevler ve 12+ kayıt defteri konumunda (`PackedGUID`, `MuiCache`, `AppCompatFlags`, `App Paths`, `FirewallRules`, `ContextMenu`, `WER LocalDumps` vb.) artakalan öğeleri ağaç yapısında listeler.
+- **Güvenlik Önlemleri:**
+  - Silme öncesinde tek tıkla **Windows Sistem Geri Yükleme Noktası** (`srclient.dll!SRSetRestorePointW`).
+  - Silinen kayıt defteri anahtarları için otomatik **UTF-16LE `.reg` yedeği** ve uygulama içinden tek tıkla geri yükleme.
+  - Kilitli dosyalar için yeniden başlatmada güvenli silme (`MoveFileExW` / `MOVEFILE_DELAY_UNTIL_REBOOT`).
+  - Reparse point (NTFS Junction / Symlink) ve kritik sistem kökleri (`C:\Windows`, `Program Files`, `Users` vb.) için çok katmanlı koruma.
 
-- **Modern ve Çerçevesiz Arayüz:** Açık (Light) ve Karanlık (Dark) tema desteği, yuvarlatılmış pencere köşeleri (`WindowChrome` / DWM), özel başlık çubuğu ve ince kaydırma çubukları.
-- **Hızlı Arama ve Akıllı Filtreleme:**
-  - `Tüm Programlar`
-  - `Büyük Programlar` (500 MB ve üzeri)
-  - `Seyrek Kullanılanlar` (90 günü aşan veya kurulum tarihi belirsiz yazılımlar)
-  - Yazılım adı, boyut ve tarihe göre anlık sıralama (`▲ / ▼`).
-- **Tekli ve Toplu Kaldırma:** Onay kutularıyla birden fazla programı seçip sağ paneldeki dinamik özet kartından yönetin, tek tıkla **Temizle** ile seçimleri sıfırlayın.
-- **Akıllı Sessiz Kaldırma (Silent Uninstall):** Kayıt defterindeki `QuietUninstallString` değerine öncelik verir; Inno Setup, NSIS ve MSI paketlerini otomatik sessiz parametrelerle (`/VERYSILENT`, `/qn` vb.) yürütür.
-- **Zorla Kaldırma (Force Uninstall):** Kaldırma sihirbazı donan veya bozuk olan programları sihirbazı atlayarak doğrudan sistemden kaldırır:
-  1. Kilitli dosyaları açmak için programa ait arka plan süreçlerini (`KillAppProcesses`) sonlandırır.
-  2. İlişkili Windows Hizmetlerini (`Services`) durdurup siler (`sc stop` / `sc delete`).
-  3. Kurulum klasörünü (`Program Files`, `System32` gibi kök dizinleri koruyarak) temizler.
-  4. Doğrudan `RegistryKeyPath` üzerinden Windows Uninstall kaydını siler.
-  5. `Run` anahtarları ve `Shell:Startup` kısayollarını temizler.
-- **Derin Artık Tarama ve Güvenli Temizlik:**
-  - `AppData`, `LocalAppData`, `CommonApplicationData` ve `HKCU` / `HKLM` (32 & 64-bit) kovanlarını tarar.
-  - Microsoft, Windows, Google, Adobe, Intel, AMD, NVIDIA gibi korumalı üretici anahtarlarına dokunmaz.
-  - İsteğe bağlı kaldırma öncesi **Sistem Geri Yükleme Noktası** oluşturma.
-  - Otomatik temizleme veya kullanıcı onaylı liste görünümü.
-- **Özet Sonuç Kartları:** İşlem sonunda silinen kayıt defteri girdisi sayısını ve temizlenen dosya boyutunu modern kartlarla raporlar.
+### 10 Araçlı Araç Kutusu (Toolbox)
+| Araç | Açıklama |
+| :--- | :--- |
+| **Yükleme İzleyici** | Kurulum öncesi/sonrası sistem görüntüsü alıp eklenen klasör ve kayıt anahtarlarını kaydeder. |
+| **Yazılım Güncelleyici** | Windows Paket Yöneticisi (`winget`) üzerinden eski yazılımları tarar ve tek tıkla günceller. |
+| **Yazılım Sağlığı** | Çökme dökümleri, eski geçici dosyalar, kurulum dosyaları, bozuk kayıtlar, bildirimler ve uzantıları analiz edip ayrıntılı seçimle düzeltir. |
+| **Tarayıcı Uzantıları** | Chrome, Edge, Brave, Opera, Opera GX, Vivaldi ve Firefox uzantılarını listeler, riskli izinleri vurgular ve kaldırır. |
+| **İnatçı Program Kaldırıcı** | Kaldırıcısı eksik veya bozuk hayalet program kayıtlarını doğrudan temizler. |
+| **Dosya İmha Aracı** | Dosya ve klasörleri 1, 3 (DoD 5220.22-M) veya 7 geçişli üzerine yazma ile kurtarılamaz şekilde siler. |
+| **Yazılım Yeniden Yerleştirici** | Büyük programları farklı bir sürücüye taşır ve şeffaf **NTFS Junction** bağlantısı oluşturur. |
+| **Bloatware Kaldırıcı** | Önceden yüklü Windows/OEM Mağaza uygulamalarını toplu olarak kaldırır. |
+| **Windows Güncellemeleri** | Yüklü KB güncellemelerini listeler ve istenmeyenleri kaldırır. |
+| **Başlangıç Yöneticisi** | `Run` kayıtları ve Başlangıç klasörü öğelerini yerel `StartupApproved` desteğiyle yönetir. |
 
----
-
-## 📸 Ekran Görüntüleri
-
-| Açık Tema (Ana Ekran) | Kaldırma Onayı ve Zorla Kaldır | Tamamlandı Özeti |
-| :---: | :---: | :---: |
-| ![Ana Ekran](screenshots/main-light.png) | ![Kaldırma Modalı](screenshots/uninstall-modal.png) | ![Sonuç Ekranı](screenshots/result-summary.png) |
-
----
-
-## 🌍 Çoklu Dil Desteği
-
-Dil dosyaları uygulamanın çalıştığı dizindeki `locale/` klasöründen dinamik olarak JSON formatında okunur:
-
-- **Sistem Varsayılanı** (Windows arayüz diline göre otomatik seçim)
-- **Türkçe** (`locale/tr.json`)
-- **English** (`locale/en.json`)
-
-Yeni bir dil eklemek için `locale/` klasörüne ilgili dil kodunda bir JSON dosyası (ör. `de.json`) ekleyebilirsiniz.
+### Modern Native Arayüz & Sistem Entegrasyonu
+- **WebView2 / Electron Yok:** Doğrudan yerel derlenen **Slint** arayüzü sayesinde anlık açılış ve düşük bellek kullanımı.
+- **Açık & Karanlık Tema:** Tek tıkla anlık tema değişimi.
+- **Canlı Çoklu Dil Desteği:** `locale/tr.json` ve `locale/en.json` üzerinden yeniden başlatma gerektirmeden **Sistem Varsayılanı**, **Türkçe** ve **English** desteği.
+- **Windows 11 Desteği:** Çerçevesiz DWM yuvarlatılmış köşeler (`DWMWA_WINDOW_CORNER_PREFERENCE`), kenarlardan yeniden boyutlandırma, **Windows 11 Görev Çubuğu İlerleme Çubuğu** (`ITaskbarList3`), tek örnek (Single Instance) kilidi, son pencere konumu/boyutu hatırlama ve isteğe bağlı **UAC uyarısını atla** (Windows Görev Zamanlayıcı) desteği.
 
 ---
 
-## 🚀 Kurulum ve Derleme
+## Proje Yapısı
 
-### Gereksinimler
-- Windows 10 veya Windows 11 (x64)
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+```text
+CleanShift Slint/
+├── Cargo.toml                  # Rust paket ve Win32 özellik tanımları
+├── build.rs                    # Slint derleme + Windows ikon/manifest gömme (winresource)
+├── build-release.ps1           # Etkileşimli sürüm artırma, derleme, kod imzalama ve Inno Setup betiği
+├── icons/
+│   └── CleanShift.ico          # Uygulama ve kurulum ikonu
+├── locale/
+│   ├── tr.json                 # Türkçe dil dosyası
+│   └── en.json                 # İngilizce dil dosyası
+├── setup/
+│   ├── CleanShift.iss          # Inno Setup 6 kurulum betiği (UTF-8 BOM)
+│   ├── wizard_sidebar.bmp      # Kurulum sihirbazı sol görseli (164x314)
+│   └── wizard_small.bmp        # Kurulum sihirbazı üst köşe logosu (55x58)
+├── ui/
+│   ├── app.slint               # Ana pencere, üst bar, program listesi ve özet paneli
+│   ├── components.slint        # Özel checkbox, dropdown, butonlar ve dairesel progress spinner
+│   ├── modals.slint            # Kaldırma akışı, Ayarlar & Hakkında ve onay diyalogları
+│   ├── toolbox.slint           # 10 araçlı Araç Kutusu arayüzü
+│   ├── theme.slint             # Açık / Karanlık renk paleti
+│   ├── i18n.slint              # Canlı çoklu dil bağlamaları
+│   ├── types.slint             # UI veri yapıları
+│   └── assets/                 # Marka logoları (Light/Dark) ve CFT rozetleri
+└── src/
+    ├── main.rs                 # Giriş noktası, tek örnek kilidi, UAC yükseltme ve UI olay döngüsü
+    ├── ui_state.rs             # Uygulama durumu, filtreleme, sıralama ve görev çubuğu koruması
+    ├── scanner.rs              # Yüklü program & UWP tarayıcı
+    ├── uninstaller.rs          # Akıllı kaldırma, Job Object takip ve Zorla Kaldır motoru
+    ├── residuals.rs            # Derin dosya & kayıt defteri artık tarama ve temizleme
+    ├── toolbox.rs              # Araç Kutusu yardımcı motorları ve Skip-UAC görev yönetimi
+    ├── extensions_health.rs    # Tarayıcı uzantıları ve Yazılım Sağlığı motoru
+    ├── startup.rs              # Windows Başlangıç Yöneticisi
+    ├── backup.rs               # .reg yedekleme/geri yükleme, geçmiş ve ayarlar
+    ├── win32_utils.rs          # Doğrudan Win32 API sarmalayıcıları
+    ├── icons.rs                # Win32 ikon / PNG -> Slint Image dönüştürücü
+    ├── locale.rs               # Harici + gömülü JSON yerelleştirme yükleyici
+    └── models.rs               # Paylaşılan veri modelleri
+```
 
-### Kaynak Koddan Derleme
+---
 
+## Gereksinimler
+
+- **İşletim Sistemi:** Windows 10 / Windows 11 (64-bit)
+- **Rust Toolchain:** Rust 1.78+ (`x86_64-pc-windows-msvc`) ve Visual Studio C++ Build Tools / Windows SDK (`rc.exe`)
+- **Kurulum Paketi İçin (İsteğe Bağlı):** [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+  ```powershell
+  winget install JRSoftware.InnoSetup
+  ```
+
+---
+
+## Geliştirme ve Derleme
+
+### Hızlı Geliştirme Çalıştırması
 ```powershell
-# Depoyu klonlayın
-git clone [https://github.com/cftsoftworks/CleanShift.git](https://github.com/cftsoftworks/CleanShift.git)
-cd CleanShift
+cargo run
+```
 
-# Bağımlılıkları geri yükleyin ve derleyin
-dotnet build -c Release -r win-x64
+### Sürüm Derleme & Kurulum Paketi Oluşturma
+Proje kök dizinindeki etkileşimli derleme betiğini çalıştırın:
+```powershell
+.\build-release.ps1
+```
 
-# Tek dosya (single-file) veya taşınabilir yayın oluşturun
-dotnet publish -c Release -r win-x64 --self-contained false
+Açılan menüden ihtiyacınıza göre seçim yapabilirsiniz:
+1. **Sadece Derleme:** Sürümü otomatik artırır, `cargo build --release` çalıştırır, `dist\CleanShift.exe` dosyasını imzalar ve `dist\locale\` dosyalarını kopyalar.
+2. **Sadece Setup:** Mevcut `dist\CleanShift.exe` ile `dist\cleanshift-<versiyon>-windows-x64.exe` Inno Setup paketini oluşturup imzalar.
+3. **Derleme + Setup (Varsayılan):** Hem portable ikili dosyayı hem de kurulum paketini tek seferde üretip imzalar.
+
+Komut satırından doğrudan çalıştırmak için:
+```powershell
+.\build-release.ps1 -Mode BuildOnly
+.\build-release.ps1 -Mode SetupOnly
+.\build-release.ps1 -Mode BuildAndSetup -NoBump
+```
+
+---
+
+## Hakkında
+
+- **Şunun parçası:** Completely Free Tools (CFT)
+- **Hazırlayan:** Osman ERGİN
