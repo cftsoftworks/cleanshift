@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="ui/assets/logo_light.png" alt="CleanShift Logo" width="84" />
+  <img src="logo.png" alt="CleanShift Logo" width="84" />
   <h1>CleanShift</h1>
   <p><strong>Akıllı Temizle. Hızlı Çalış.</strong> · <em>Clean Smarter. Run Faster.</em></p>
   <p>
